@@ -12,7 +12,9 @@ QMAKE=$3
 PYTHON=$4
 DESTINATION=$5
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-REPOSITORY=${GITHUB_REPOSITORY:-pythonscad/pythonscad}
+# Bindings releases exist on the upstream repo only, so a fork build has to
+# fall back to it rather than looking at its own empty release list.
+REPOSITORY=${PYQT6_BINDINGS_REPO:-pythonscad/pythonscad}
 
 QT_VERSION=$("$QMAKE" -query QT_VERSION)
 QT_MAJOR_MINOR=$(cut -d. -f1,2 <<< "$QT_VERSION")
